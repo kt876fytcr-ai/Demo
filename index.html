@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+
+<html lang=“ar”>
+<head>
+<meta charset=“UTF-8”>
+<title>Terminal Demo</title>
+<style>
+body{
+    margin:0;
+    background:#000;
+    color:#00ff66;
+    font-family:Consolas, monospace;
+    overflow:hidden;
+}
+#terminal{
+    padding:20px;
+    white-space:pre-wrap;
+    font-size:18px;
+    line-height:1.6;
+}
+.cursor{
+    display:inline-block;
+    width:10px;
+    background:#00ff66;
+    margin-left:4px;
+    animation:blink 1s steps(2, start) infinite;
+}
+@keyframes blink{
+    50%{opacity:0;}
+}
+</style>
+</head>
+<body>
+
+<div id=“terminal”></div>
+
+<script>
+const lines = [
+“[BOOT] بدء تشغيل النظام…”,
+“تحميل الوحدات الأساسية…”,
+“فحص الذاكرة…”,
+“جارٍ الاتصال بالخادم التجريبي…”,
+“مصادقة المستخدم…”,
+“تحميل السجل…”,
+“اكتمل التحميل بنسبة 100%”,
+“”,
+“هذه مجرد محاكاة شكلية.”,
+“لا يوجد أي تهكير حقيقي.”
+];
+
+let i = 0;
+const terminal = document.getElementById(“terminal”);
+
+function typeLine() {
+    if (i < lines.length) {
+        terminal.innerHTML += lines[i] + “\n”;
+        window.scrollTo(0, document.body.scrollHeight);
+        i++;
+        setTimeout(typeLine, 350);
+    }
+}
+
+typeLine();
+</script>
+
+</body>
+</html>
